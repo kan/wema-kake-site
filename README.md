@@ -39,8 +39,10 @@ npm run deploy
 3. MCP を使うなら、そのアプリケーションの Additional settings の「OAuth」で **Managed OAuth** を有効にし、Allowed redirect URIs に、つなぐクライアントのコールバックを入れる
    - claude.ai: `https://claude.ai/api/mcp/auth_callback`
    - ChatGPT: `https://chatgpt.com/connector_platform_oauth_redirect`
+   - Muse: `https://agent.meta.ai/api/hatch/oauth/callback`
    - 手元のクライアント（Claude Code など）: Allow localhost clients と Allow loopback clients を有効にする
    - 定期タスクから使うなら、Grant session duration を 1 か月（上限）にする。既定のままだと、アプリケーションのセッションの長さで切れて、そのたびにコネクタの再認可が要る
+   - 1 か月にしても、期限が来れば許可は切れる。つないでから 30 日ほどでコネクタが 401 になったら、まず期限切れを疑い、クライアントの側で認可し直す
 4. 未ログインの `curl` で確かめる。Managed OAuth を有効にしていれば、`/api/session` と `POST /mcp` は 401 を返し、`WWW-Authenticate` に `resource_metadata` が入る
 
 - **Worker 単位の保護（Worker の「Access」タブの「Protect this Worker behind Access」）は使わない。** WebSocket に対応していない
