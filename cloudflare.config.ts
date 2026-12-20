@@ -1,7 +1,7 @@
 // Worker の設定（cf と @cloudflare/vite-plugin が読む。wrangler.jsonc から移した。kan/wema-kake#148）。
 //
-// このリポジトリは private なので、本番の値（Worker の名前、ホスト名、D1 の ID、Access の値）を
-// ここに直接書く。
+// 本番の値（Worker の名前、ホスト名、D1 の ID、Access の値）をここに直接書く。どれも秘密値ではない
+// 識別子。**このリポジトリは public なので、秘密値（API トークンなど）は書かないこと。**
 //
 // mode で分ける。`vite dev`（開発サーバ）は development、`vite build` と `cf deploy` は production。
 // - development: Access の値を空にし、DEV_USER_EMAIL（.dev.vars）を宣言する。D1、R2、DO はローカル
